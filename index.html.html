@@ -520,7 +520,7 @@ header:not(.abierto) nav .btn{display:none}
       <p>Los contenidos de esta web tienen carácter informativo y orientativo. No constituyen asesoramiento jurídico y no sustituyen el de un abogado ni el de una gestoría.</p></div><div data-k="privacidad"><h2>Política de privacidad</h2><p><strong>Responsable:</strong> Vanesa Corbella Pardo, NIF 53905797F, Vanesa.corbella.rrhh@gmail.com.</p>
       <p><strong>Qué datos y para qué:</strong> los que escribes en el formulario (empresa, nombre, forma de contacto y tu consulta), para responder a tu consulta y, si procede, preparar un presupuesto.</p>
       <p><strong>Base jurídica:</strong> tu consentimiento y la aplicación de medidas precontractuales a petición tuya (art. 6.1.a y 6.1.b del RGPD).</p>
-      <p><strong>Cómo se envían:</strong> esta web no guarda lo que escribes. Al enviar el formulario, tus datos pasan por FormSubmit (formsubmit.co), un servicio que se limita a reenviarlos a mi correo, y los recibo en mi bandeja de entrada de Gmail (Google). Ambos actúan como proveedores y pueden tratar los datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD. No cedo tus datos a terceros salvo obligación legal.</p>
+      <p><strong>Cómo se envían:</strong> esta web no guarda lo que escribes. Al enviar el formulario, tus datos pasan por Web3Forms (web3forms.com), un servicio que se limita a reenviarlos a mi correo, y los recibo en mi bandeja de entrada de Gmail (Google). Ambos actúan como proveedores y pueden tratar los datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD. No cedo tus datos a terceros salvo obligación legal.</p>
       <p><strong>Conservación:</strong> el tiempo necesario para atender tu solicitud y, después, durante los plazos legales aplicables.</p>
       <p><strong>Tus derechos:</strong> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a Vanesa.corbella.rrhh@gmail.com. Si consideras que no se tratan bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p></div><div data-k="cookies"><h2>Cookies</h2><p>Esta web no usa cookies: ni propias ni de terceros, ni de análisis ni de publicidad. Las tipografías están incluidas en la propia web, así que tu navegador no se conecta a servidores externos para mostrarlas.</p></div></template>
 <dialog id="legal-dlg" aria-label="Información legal"><button type="button" class="cerrar" aria-label="Cerrar">Cerrar ✕</button><div id="legal-body" class="t"></div></dialog>
@@ -650,7 +650,7 @@ header:not(.abierto) nav .btn{display:none}
   });
   atras.addEventListener('click', () => i > 0 && show(i - 1));
 
-  // Envío directo al correo con FormSubmit. Si falla, se abre el programa de correo como alternativa.
+  // Envío directo al correo con Web3Forms. Si falla, se abre el programa de correo como alternativa.
   $('enviar').addEventListener('click', async e => {
     e.preventDefault();
     const btn = $('enviar'), msg = $('msg-envio'), mailto = btn.href;
@@ -658,18 +658,19 @@ header:not(.abierto) nav .btn{display:none}
     const v = val();
     btn.textContent = 'Enviando…';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'Consulta desde la web: ' + v.ayuda,
-          _template: 'table', _captcha: 'false',
+          access_key: 'c7d3d341-180b-4d8b-848d-4d6e080412f7',
+          subject: 'Consulta desde la web: ' + v.ayuda,
+          from_name: 'Web Corbella RRHH',
           Empresa: v.empresa, Necesita: v.ayuda, 'Tamaño': v.tamano,
           Detalle: v.detalle, Nombre: v.nombre, Contacto: v.contacto
         })
       });
       const j = await r.json();
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'error');
+      if (!r.ok || !j.success) throw new Error(j.message || 'error');
       btn.dataset.ok = '1';
       btn.hidden = true;
       msg.className = 'enviado';
