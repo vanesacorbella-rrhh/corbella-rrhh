@@ -307,15 +307,20 @@ footer .guias{width:100%;padding-bottom:18px;border-bottom:1px solid var(--linea
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-serv">Servicios</button><div class="dd-menu" id="dd-serv"><a href="#equipos">Gestión de equipos</a><a href="#tareas">Tareas del día a día</a><a href="#web">Web y marketing</a><a href="#servicios">Recursos humanos</a><a href="#planes">Planes de asesoría</a></div></div>
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-rec">Recursos</button><div class="dd-menu" id="dd-rec"><a href="#recursos">Plantillas y cursos</a><a href="#formacion">Formación en Excel</a><a href="plantillas-excel-pymes.html">Guías de Excel para pymes</a><a href="#blog">Blog</a></div></div>
       <a href="#sobre">Sobre nosotros</a>
+      <a class="acceso" href="plataforma.html">Acceso clientes</a>
       <a class="btn" href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 <style>@media(max-width:900px){nav a:not(.btn),nav .dd{display:none}}
+@media(min-width:901px){nav a{white-space:nowrap}nav .acceso{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--verde);border-radius:10px;color:var(--verde)}}
+@media(min-width:901px) and (max-width:1120px){nav{gap:14px}nav>*{flex-shrink:0}nav>a[href="#inicio"]{display:none}nav .acceso{padding:0 12px}nav .btn{padding:0 14px}}
+header.abierto nav .acceso{order:-1}
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:2px solid var(--verde);border-radius:10px;background:transparent;color:var(--verde);font:600 16px "DM Sans",sans-serif;cursor:pointer}
 @media(max-width:900px){
 .menu-btn{display:inline-flex;align-items:center}
-header.abierto nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--linea);padding:8px max(5vw,20px) 20px;box-shadow:var(--sombra)}
+header.abierto nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--linea);padding:8px max(5vw,20px) 20px;box-shadow:var(--sombra);max-height:calc(100vh - 69px);max-height:calc(100dvh - 69px);overflow-y:auto;overscroll-behavior:contain}
+header.abierto nav>*{flex-shrink:0}
 header.abierto nav a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--linea);font-size:18px}
 header.abierto nav .btn{margin-top:14px;justify-content:center}
 header.abierto nav .dd{display:block;border-bottom:1px solid var(--linea);padding-bottom:6px}
@@ -1471,7 +1476,7 @@ p{margin-block:0 .8em}
     <span><span class="brand">Corbella RRHH</span> · Madrid · Online en toda España</span>
     <a href="mailto:Vanesa.corbella.rrhh@gmail.com">Vanesa.corbella.rrhh@gmail.com</a>
     <span class="redes" style="margin:0"><a href="https://www.instagram.com/vanesa.corbella.rrhh/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/vanesa-corbella-pardo-5b18861b8" target="_blank" rel="noopener">LinkedIn</a></span>
-    <p class="legal"><a href="#preguntas">Preguntas frecuentes</a> · <a href="#aviso">Aviso legal</a> · <a href="#privacidad">Política de privacidad</a> · <a href="#cookies">Cookies</a></p>
+    <p class="legal"><a href="#preguntas">Preguntas frecuentes</a> · <a href="#aviso">Aviso legal</a> · <a href="#privacidad">Política de privacidad</a> · <a href="#cookies">Cookies</a> · <a href="plataforma.html">Acceso clientes</a></p>
     <p class="legal">La información de esta web es orientativa y no sustituye el asesoramiento de un abogado ni de una gestoría.</p>
   </div>
 </footer>
